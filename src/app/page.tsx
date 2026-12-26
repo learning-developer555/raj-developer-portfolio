@@ -1,5 +1,6 @@
 import IncidentTrace from "./incident-trace";
 import RepositoryChat from "./repository-chat";
+import repositoryIndex from "./repository-index.json";
 import SectionMotion from "./section-motion";
 
 type StackGroup = { label: string; tools: string[] };
@@ -21,7 +22,14 @@ const projectStacks = {
     { label: "Backend, data & model", tools: ["Go · net/http", "REST/JSON", "PostgreSQL · pgx", "CSV fixtures", "Ollama · Qwen3 4B Instruct"] },
     { label: "Delivery & testing", tools: ["Docker Compose", "Alpine Linux", "golang-migrate", "GitHub Actions", "Go integration & race tests", "Python 3 (smoke tests)", "Node.js (JS syntax check)"] },
   ],
+  portfolio: [
+    { label: "Interface", tools: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS + custom CSS"] },
+    { label: "Search & indexing", tools: ["Browser-side lexical ranking", "JSON document index", "Node.js index refresh", "GitHub Markdown"] },
+    { label: "Deployment", tools: ["GitHub", "Vercel", "Static prerendering"] },
+  ],
 } satisfies Record<string, StackGroup[]>;
+
+const indexedDocuments = new Set(repositoryIndex.map(({ repo, path }) => `${repo}/${path}`)).size;
 
 function ProjectStack({ id, groups }: { id: string; groups: StackGroup[] }) {
   return (
@@ -147,6 +155,27 @@ export default function Home() {
                 <ProjectStack id="triage-stack" groups={projectStacks.triage} />
                 <details><summary>Architecture &amp; trade-offs</summary><p>Go matches incoming records and opens review cases. Qwen3 runs locally through Ollama and calls read-only tools scoped to the selected case. It returns a structured finding with citations, and Go verifies those citations against the records the tools retrieved. The analyst makes the final decision. The local evaluation included three cases where the model had to abstain.</p></details>
                 <div className="project-links"><a href="https://github.com/learning-developer555/go-healthcare-denial-triage">Repository <span aria-hidden="true">↗</span></a><a href="https://github.com/learning-developer555/go-healthcare-denial-triage/blob/main/docs/evaluation.md">Evaluation <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </article>
+
+            <article className="project featured" id="portfolio-project" data-reveal aria-labelledby="portfolio-project-title">
+              <div className="project-copy">
+                <p className="eyebrow">INFORMATION RETRIEVAL</p>
+                <h3 id="portfolio-project-title">Developer Portfolio &amp; Repository Q&amp;A</h3>
+                <p>This site lets visitors ask technical questions about my Go projects. The chat ranks documentation passages, keeps project context for simple follow-ups, and links each result to the relevant GitHub section.</p>
+              </div>
+              <figure className="project-visual evaluation">
+                <figcaption>Searchable GitHub documentation</figcaption>
+                <div className="score"><span>Indexed documents</span><strong>{indexedDocuments}</strong></div>
+                <div className="score"><span>Searchable passages</span><strong>{repositoryIndex.length}</strong></div>
+              </figure>
+              <div className="project-bottom">
+                <ProjectStack id="portfolio-project-stack" groups={projectStacks.portfolio} />
+                <details><summary>Architecture &amp; trade-offs</summary><p>A Node.js script converts public repository Markdown into a bundled JSON index. The browser ranks matches with term-frequency and document-frequency scoring, with optional project filtering. Weak matches return a no-match message. Search runs locally in the browser, so the deployed site needs no model API or database.</p></details>
+                <div className="project-links">
+                  <a href="#ask">Try the chatbot <span aria-hidden="true">↓</span></a>
+                  <a href="https://github.com/learning-developer555/raj-developer-portfolio">Repository <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
           </div>
