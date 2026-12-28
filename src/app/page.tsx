@@ -71,14 +71,14 @@ export default function Home() {
         <SectionMotion />
         <section className="hero wrap" aria-labelledby="intro-title">
           <div>
-            <p className="eyebrow"><span className="status-dot" aria-hidden="true"></span> GO BACKEND ENGINEER <span aria-hidden="true">/</span> GENERATIVE AI</p>
-            <h1 id="intro-title">Reliable Go.<br /> <em>AI with evidence.</em></h1>
-            <p className="hero-copy">I’m Raj Patel, a backend engineer with about 7 years of software development experience. I build Go services that ingest large datasets, process Kafka events, and secure REST and GraphQL APIs.</p>
-            <p className="hero-copy">I build Go tools that use local language models to explain incidents and investigate synthetic claim denials. The model can look up case evidence, and Go checks its citations. This site’s project chat uses ranked document retrieval to link answers to GitHub.</p>
+            <h1 id="intro-title">Golang &amp; Python<br /> <em>Developer</em></h1>
+            <p className="hero-specialties">Distributed Systems · AWS &amp; Azure · Generative AI</p>
+            <p className="hero-copy">I’m Raj Patel, a backend engineer with about seven years of software development experience. I build Go services for large datasets, Kafka event processing, and recoverable background jobs. I use Python for test automation and backend tooling.</p>
+            <p className="hero-copy">My AI projects use Ollama and Qwen3 to explain stalled jobs and help analysts review synthetic claim denials. In the triage tool, Go checks the model’s citations and the analyst makes the final decision.</p>
             <dl className="hero-skills" aria-label="Core skills">
-              <div><dt>Backend &amp; data</dt><dd>Go concurrency, REST, GraphQL, Kafka, PostgreSQL</dd></div>
+              <div><dt>Backend &amp; data</dt><dd>Go, Python, REST, GraphQL, Kafka, PostgreSQL, Redis</dd></div>
               <div><dt>API security</dt><dd>API Gateway, JWT, OpenID Connect, RBAC</dd></div>
-              <div><dt>Cloud delivery</dt><dd>AWS, Docker, Kubernetes, Terraform, Jenkins</dd></div>
+              <div><dt>Cloud &amp; CI/CD</dt><dd>AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions</dd></div>
               <div><dt>Generative AI</dt><dd>Ollama, Qwen3, tool calling, structured outputs, citation validation, evaluation</dd></div>
               <div><dt>Retrieval</dt><dd>Ranked GitHub document search with source citations</dd></div>
             </dl>
@@ -215,7 +215,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="wrap site-footer"><span>Raj Patel · Go Backend Engineer</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+      <footer className="wrap site-footer"><span>Raj Patel · Golang &amp; Python Developer</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </>
   );
 }

@@ -52,10 +52,11 @@ nav a:hover { text-decoration: underline; }
 .eyebrow, .dates { margin: 0 0 .9rem; color: #c5aaff; font: 700 .75rem/1.5 var(--mono); letter-spacing: .09em; }
 .status-dot { display: inline-block; width: 8px; height: 8px; margin-right: .35rem; border-radius: 50%; background: #a896ff; vertical-align: 1px; }
 h1, h2, h3 { margin: 0; line-height: 1.07; letter-spacing: -.045em; }
-h1 { font-size: clamp(3.6rem, 6.5vw, 6.5rem); font-weight: 720; letter-spacing: -.065em; line-height: .98; }
+h1 { font-size: clamp(3.35rem, 5.35vw, 5.15rem); font-weight: 720; letter-spacing: -.065em; line-height: .98; }
 h1 em, h2 em { color: #d6c4ff; font: italic 400 1.13em/.9 var(--serif); letter-spacing: -.025em; }
 h2 { font-size: clamp(2.35rem, 4.25vw, 4rem); font-weight: 760; }
 h3 { font-size: clamp(1.44rem, 2.4vw, 2rem); font-weight: 750; }
+.hero-specialties { margin: 1rem 0 0; color: var(--accent); font-size: .92rem; font-weight: 700; }
 .hero-copy { margin: 1.05rem 0 0; max-width: 49ch; font-size: clamp(1rem, 1.28vw, 1.12rem); color: var(--muted); }
 .hero-copy + .hero-copy { margin-top: .55rem; }
 .hero-skills { display: grid; gap: .42rem; padding: .74rem 0; margin: 1.1rem 0 1.15rem; border-block: 1px solid var(--line); }
@@ -157,7 +158,7 @@ summary { cursor: pointer; color: #ddd1f6; font-size: .86rem; font-weight: 700; 
   .monogram { width: 28px; height: 28px; font-size: .76rem; }
   nav { gap: .55rem; font-size: .75rem; }
   .nav-contact { padding: .3rem .32rem; }
-  h1 { font-size: clamp(2.8rem, 11.5vw, 3.9rem); }
+  h1 { font-size: clamp(2.3rem, 9.2vw, 3.6rem); }
   .proof-grid, .project-grid, .experience-layout { grid-template-columns: 1fr; }
   .proof-grid > div { padding: .8rem 0; }
   .proof-grid > div + div { border-left: 0; border-top: 1px solid #303149; }

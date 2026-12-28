@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const title = "Raj Patel · Go Backend & Generative AI";
-const description = "Raj Patel is a Go backend engineer with about 7 years of software development experience. Explore case studies in event-driven pipelines, incident investigation, and generative AI.";
+const title = "Raj Patel · Golang & Python Developer";
+const description = "Raj Patel is a Golang and Python developer with about seven years of experience in backend engineering, distributed systems, AWS and Azure, and applied generative AI.";
 
 export const metadata: Metadata = {
   title,
