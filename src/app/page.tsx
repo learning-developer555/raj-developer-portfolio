@@ -1,3 +1,4 @@
+import HeroPointer from "./hero-pointer";
 import IncidentTrace from "./incident-trace";
 import RepositoryChat from "./repository-chat";
 import repositoryIndex from "./repository-index.json";
@@ -90,6 +91,7 @@ export default function Home() {
           </div>
 
           <IncidentTrace />
+          <HeroPointer />
         </section>
 
         <section className="proof" aria-label="Reported demo results">

@@ -183,6 +183,33 @@ summary { cursor: pointer; color: #ddd1f6; font-size: .86rem; font-weight: 700; 
   background-size: auto, auto, 36px 36px, 36px 36px;
   mask-image: radial-gradient(ellipse at center, black 15%, transparent 73%);
 }
+.hero-pulse {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid #c6b3ff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #a8e2dd30, inset 0 0 8px #a8e2dd60;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background: radial-gradient(circle 17rem at var(--cursor-x, 50%) var(--cursor-y, 50%), #9565f139 0%, #7655cf20 38%, transparent 75%);
+    opacity: 0;
+    transition: opacity .26s ease-out;
+  }
+  .hero[data-cursor-active="true"]::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse { display: none; }
+}
 .trace { position: relative; }
 .trace::after {
   position: absolute;
